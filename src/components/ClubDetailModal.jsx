@@ -41,7 +41,7 @@ export default function ClubDetailModal({ club, isOpen, onClose }) {
                                                 {club.members} Members
                                             </span>
                                         </div>
-                                        <h2 className="text-xl font-outfit font-bold text-white leading-tight">
+                                        <h2 className="text-base font-outfit font-bold text-white leading-tight">
                                             {club.name}
                                         </h2>
                                         <p className="text-sm font-inter text-gray-400 mt-1">{club.description}</p>

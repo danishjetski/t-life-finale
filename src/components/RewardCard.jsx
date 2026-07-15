@@ -25,7 +25,7 @@ export default function RewardCard({ reward, userPoints, onRedeem }) {
                 } p-4 transition-colors`}
         >
             <div className="flex justify-between items-start mb-2">
-                <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${reward.bg} flex items-center justify-center text-xl shadow-lg`}>
+                <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${reward.bg} flex items-center justify-center text-lg shadow-lg`}>
                     {reward.image}
                 </div>
                 <div className={`px-2 py-1 rounded text-[10px] font-bold ${canAfford ? 'bg-white/10 text-white' : 'bg-red-500/20 text-red-400'

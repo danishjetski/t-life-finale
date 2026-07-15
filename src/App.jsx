@@ -42,7 +42,7 @@ const Explore = () => {
     return (
         <>
             <div className="px-5 pt-8 pb-24">
-                <h1 className="text-2xl font-bold text-white mb-2">Explore Campus</h1>
+                <h1 className="text-lg font-bold text-white mb-2">Explore Campus</h1>
                 <p className="text-gray-400 text-sm mb-6">Find your community.</p>
 
                 <div className="mb-4 w-full flex items-center justify-center rounded-xl px-3 py-2.5 bg-taylor-red/10 border border-taylor-red/20">
@@ -519,7 +519,7 @@ export default function App() {
                                             <div className="px-5 pt-6 pb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                                                 <div>
                                                     <p className={`text-sm uppercase tracking-[0.22em] ${mode === 'focus' ? 'text-red-200' : 'text-teal-200'}`}>Current mode</p>
-                                                    <h2 className="text-2xl font-bold text-white">{mode === 'focus' ? 'Focus Mode' : 'Balance Mode'}</h2>
+                                                    <h2 className="text-lg font-bold text-white">{mode === 'focus' ? 'Focus Mode' : 'Balance Mode'}</h2>
                                                 </div>
                                                 <div className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold ${mode === 'focus' ? 'bg-taylor-red/15 text-red-200 border border-taylor-red/30' : 'bg-teal-400/10 text-teal-300 border border-teal-300/20'}`}>
                                                     <span className={`w-2 h-2 rounded-full ${mode === 'focus' ? 'bg-taylor-red-light' : 'bg-teal-300'}`} />
@@ -548,14 +548,12 @@ export default function App() {
                                         </motion.div>
                                     )}
                                     {activeTab === 'schedule' && (
-                                        <motion.div key="schedule" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                                            <SchedulePage
-                                                weeklyData={activeWeeklyTimetable}
-                                                userKey={currentUserKey}
-                                                timetableSynced={timetableSyncEnabled}
-                                                onEventClick={handleEventClick}
-                                            />
-                                        </motion.div>
+                                        <SchedulePage
+                                            weeklyData={activeWeeklyTimetable}
+                                            userKey={currentUserKey}
+                                            timetableSynced={timetableSyncEnabled}
+                                            onEventClick={handleEventClick}
+                                        />
                                     )}
                                     {activeTab === 'explore' && (
                                         <motion.div key="explore" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>

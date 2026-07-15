@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { events } from '../data/events';
+import { getAllEvents } from '../data/eventdb';
 import {
     CodeBracketIcon,
     ShieldCheckIcon,
@@ -20,11 +20,13 @@ const iconMap = {
 
 export default function EventFeed({ mode, onCheckIn, onEventClick, userKey = 'guest' }) {
     const category = mode || 'focus';
-    const filteredEvents = useMemo(() => events.filter((e) => e.category === category), [category]);
+    const [dbEvents, setDbEvents] = useState(() => getAllEvents());
     const [preferences, setPreferences] = useState(() => getEventPreferences(userKey));
     const [checkIns, setCheckIns] = useState(() => getEventCheckIns(userKey));
     const [lastHidden, setLastHidden] = useState(null);
     const [undoTimer, setUndoTimer] = useState(null);
+    
+    const filteredEvents = useMemo(() => dbEvents.filter((e) => e.category === category), [dbEvents, category]);
     const isFocus = category === 'focus';
     const hiddenEvents = preferences.hidden || [];
     const interestedEvents = preferences.interested || [];
@@ -47,6 +49,25 @@ export default function EventFeed({ mode, onCheckIn, onEventClick, userKey = 'gu
         window.addEventListener('taylors-db-updated', onDataUpdate);
         return () => window.removeEventListener('taylors-db-updated', onDataUpdate);
     }, [userKey]);
+
+    // Listen for changes to the local events database
+    useEffect(() => {
+        const checkForDbUpdates = () => {
+            const currentEvents = getAllEvents();
+            setDbEvents(currentEvents);
+        };
+
+        // Check for updates every 500ms (lightweight polling from localStorage)
+        const interval = setInterval(checkForDbUpdates, 500);
+        
+        // Also listen for custom events if we emit them
+        window.addEventListener('taylor-events-updated', checkForDbUpdates);
+        
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener('taylor-events-updated', checkForDbUpdates);
+        };
+    }, []);
 
     const visibleEvents = useMemo(() => {
         const interestedSet = new Set(interestedEvents.map((id) => String(id)));
@@ -178,7 +199,7 @@ export default function EventFeed({ mode, onCheckIn, onEventClick, userKey = 'gu
                                             {IconComponent ? (
                                                 <IconComponent className="w-5 h-5 text-gray-400" />
                                             ) : (
-                                                <span className="text-xl">{event.emoji}</span>
+                                                <span className="text-sm">{event.emoji}</span>
                                             )}
                                         </div>
 

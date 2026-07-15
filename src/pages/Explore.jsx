@@ -1,10 +1,10 @@
 export default function Explore({ darkMode = false }) {
     return (
-        <div className="p-6 md:p-10 flex flex-col items-center justify-center min-h-[50vh] text-center">
+        <div className="p-6 md:p-10 pb-24 flex flex-col items-center justify-center text-center min-h-screen">
             <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${darkMode ? 'bg-gray-800' : 'bg-gray-200'}`}>
-                <span className="text-3xl">🔍</span>
+                <span className="text-2xl">🔍</span>
             </div>
-            <h1 className={`text-2xl font-bold mb-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>Explore Campus</h1>
+            <h1 className={`text-lg font-bold mb-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>Explore Campus</h1>
             <p className={`max-w-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
                 Discover new clubs, events, and hidden gems around Taylor's Lakeside Campus.
             </p>

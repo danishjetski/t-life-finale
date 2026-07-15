@@ -17,15 +17,40 @@
   --nexus-card: #13131F;
 }
 
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
 body {
   background-color: #050508;
   color: #FFFFFF;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: scroll;
 }
 
-/* Custom Scrollbar */
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Bottom safe area for iOS notch/home bar */
+.safe-area-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Ensure touch scrolling works on all iOS elements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Scrollbar - More visible */
 ::-webkit-scrollbar {
-  height: 4px;
-  width: 4px;
+  height: 8px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -33,12 +58,31 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 2px;
+  background: rgba(226, 24, 54, 0.5);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: rgba(226, 24, 54, 0.8);
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 24, 54, 0.5) transparent;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -77,6 +121,18 @@ body {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Scrollable container with smooth mobile scrolling */
+.scrollable {
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Ensure body and main scrollable areas work on all devices */
+body, main, [style*="overflow-y"] {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Pulse animation for notification dot */

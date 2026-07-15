@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { weeklyTimetable, events } from '../data/events';
+import { getAllEvents } from '../data/eventdb';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getUserRSVPEvents } from '../data/db';
 
@@ -155,6 +156,7 @@ export default function SchedulePage({ weeklyData = weeklyTimetable, onEventClic
         return today >= 1 && today <= 5 ? today - 1 : 0;
     });
     const [upcomingRSVP, setUpcomingRSVP] = useState(() => getUserRSVPEvents(userKey));
+    const [dbEvents, setDbEvents] = useState(() => getAllEvents());
 
     useEffect(() => {
         setUpcomingRSVP(getUserRSVPEvents(userKey));
@@ -169,6 +171,22 @@ export default function SchedulePage({ weeklyData = weeklyTimetable, onEventClic
         window.addEventListener('taylors-db-updated', onDataUpdate);
         return () => window.removeEventListener('taylors-db-updated', onDataUpdate);
     }, [userKey]);
+
+    // Listen for database event updates
+    useEffect(() => {
+        const checkForDbUpdates = () => {
+            const currentEvents = getAllEvents();
+            setDbEvents(currentEvents);
+        };
+
+        const interval = setInterval(checkForDbUpdates, 500);
+        window.addEventListener('taylor-events-updated', checkForDbUpdates);
+
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener('taylor-events-updated', checkForDbUpdates);
+        };
+    }, []);
 
     const weekConfig = weekConfigs[selectedWeek];
     const activeSchedule = useMemo(() => buildWeekSchedule(weekConfig, weeklyData), [weekConfig, weeklyData]);
@@ -188,18 +206,20 @@ export default function SchedulePage({ weeklyData = weeklyTimetable, onEventClic
 
         if (weekConfig.week === 8) {
             freeSlots.forEach((slot) => {
-                map[slot.id] = events.filter((evt) => evt.date === dayDateISO && isEventWithinSlot(evt.time, slot.time));
+                map[slot.id] = dbEvents.filter((evt) => evt.date === dayDateISO && isEventWithinSlot(evt.time, slot.time));
             });
             return map;
         }
 
-        const pool = events.filter((evt) => evt.category === 'focus' || evt.category === 'balance');
+        const pool = dbEvents.filter((evt) => evt.category === 'focus' || evt.category === 'balance');
         freeSlots.forEach((slot, slotIndex) => {
             const count = 1 + ((seed + slotIndex) % 2);
             const slotSuggestions = [];
 
             for (let i = 0; i < count; i += 1) {
                 const baseEvent = pool[(seed + slotIndex * 7 + i * 11) % pool.length];
+                if (!baseEvent) continue; // Skip if pool is empty
+                
                 const offset = (i * 25 + slotIndex * 10) % 50;
                 slotSuggestions.push({
                     ...baseEvent,
@@ -214,17 +234,17 @@ export default function SchedulePage({ weeklyData = weeklyTimetable, onEventClic
         });
 
         return map;
-    }, [dayDateISO, freeSlots, selectedDay, weekConfig.week]);
+    }, [dayDateISO, freeSlots, selectedDay, weekConfig.week, dbEvents]);
 
     const totalMatchingEvents = Object.values(slotEventMap).reduce((sum, list) => sum + list.length, 0);
 
     return (
-        <div className="px-5 pt-6 pb-24">
+        <div className="px-5 pt-6 pb-24 bg-[#050508] text-white h-auto min-h-screen w-full">
             {/* Header */}
             <div className="flex items-center justify-between mb-5">
                 <div>
-                    <h1 className="text-2xl font-outfit font-bold text-white">Schedule</h1>
-                    <p className="text-sm font-inter text-gray-500">Week {weekConfig.week} • {formatWeekRange(weekConfig.startDate)}</p>
+                    <h1 className="text-base font-outfit font-bold text-white">Schedule</h1>
+                    <p className="text-xs font-inter text-gray-500">Week {weekConfig.week} • {formatWeekRange(weekConfig.startDate)}</p>
                 </div>
                 <div className="flex items-center gap-1">
                     <span className="relative flex h-2 w-2 mr-2">
@@ -246,8 +266,8 @@ export default function SchedulePage({ weeklyData = weeklyTimetable, onEventClic
                     <p className="text-[11px] font-inter text-gray-500">No upcoming signups yet. Open an event and tap RSVP.</p>
                 ) : (
                     <div className="space-y-2">
-                        {upcomingRSVP.slice(0, 6).map((item) => {
-                            const linkedEvent = events.find((evt) => String(evt.id) === String(item.eventId));
+                        {(upcomingRSVP || []).slice(0, 6).map((item) => {
+                            const linkedEvent = (events || []).find((evt) => String(evt.id) === String(item.eventId));
                             const clickEvent = linkedEvent || item;
                             return (
                                 <button

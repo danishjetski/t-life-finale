@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LogOut } from 'lucide-react';
 import PrivacyDashboard from '../components/PrivacyDashboard';
 import { getEventCheckIns, getClubMemberships, getUserActivity } from '../data/db';
-import { events } from '../data/events';
+import { getAllEvents } from '../data/eventdb';
 import { clubs } from '../data/clubs';
 
 const parseDurationHours = (timeRange) => {
@@ -29,7 +29,8 @@ export default function Profile({ mode, onLogout, displayName = 'Student', userK
         const refreshStats = () => {
             const logs = getEventCheckIns(userKey);
             const attended = logs.length;
-            const eventDurationMap = Object.fromEntries(events.map((evt) => [evt.id, parseDurationHours(evt.time)]));
+            const dbEvents = getAllEvents();
+            const eventDurationMap = Object.fromEntries(dbEvents.map((evt) => [evt.id, parseDurationHours(evt.time)]));
             const hours = logs.reduce((sum, log) => sum + (eventDurationMap[log.eventId] || 1), 0);
             const joinedClubs = getClubMemberships(defaultClubIds).length;
 
@@ -43,9 +44,17 @@ export default function Profile({ mode, onLogout, displayName = 'Student', userK
         };
 
         refreshStats();
-        const onDataUpdate = () => refreshStats();
-        window.addEventListener('taylors-db-updated', onDataUpdate);
-        return () => window.removeEventListener('taylors-db-updated', onDataUpdate);
+        
+        const checkForUpdates = () => refreshStats();
+        window.addEventListener('taylors-db-updated', checkForUpdates);
+        
+        // Also check for local database updates
+        const interval = setInterval(checkForUpdates, 500);
+        
+        return () => {
+            window.removeEventListener('taylors-db-updated', checkForUpdates);
+            clearInterval(interval);
+        };
     }, [userKey]);
 
     const profileInitial = useMemo(() => (displayName?.[0] || 'S').toUpperCase(), [displayName]);
@@ -61,14 +70,14 @@ export default function Profile({ mode, onLogout, displayName = 'Student', userK
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => dataRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                        className="px-4 py-2 bg-taylor-red hover:bg-taylor-red-light text-white text-sm font-medium rounded-lg transition-colors"
+                        className="px-4 py-2 bg-taylor-red hover:bg-taylor-red-light text-white text-base font-medium rounded-lg transition-colors"
                     >
                         My Data
                     </button>
                     <button
                         type="button"
                         onClick={handleLogoutClick}
-                        className="flex items-center gap-1.5 px-3 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 text-sm font-medium rounded-lg transition-all duration-200 border border-red-500/20"
+                        className="flex items-center gap-1.5 px-3 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 text-base font-medium rounded-lg transition-all duration-200 border border-red-500/20"
                     >
                         <LogOut size={16} />
                         <span>Logout</span>
@@ -79,15 +88,15 @@ export default function Profile({ mode, onLogout, displayName = 'Student', userK
             {/* Profile Card */}
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
                 <div className="flex items-start gap-4">
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-taylor-red to-[#8a1525] flex items-center justify-center text-3xl font-bold text-white">
+                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-taylor-red to-[#8a1525] flex items-center justify-center text-2xl font-bold text-white">
                         {profileInitial}
                     </div>
                     <div className="flex-1">
-                        <h2 className="text-lg font-bold text-white">{displayName}</h2>
-                        <p className="text-sm text-gray-400 mb-2">Year 2 • Information Technology</p>
+                        <h2 className="text-3xl font-bold text-white">{displayName}</h2>
+                        <p className="text-base text-gray-400 mb-2">Year 2 • Information Technology</p>
                         <div className="flex flex-wrap gap-2">
-                            <span className="px-2 py-1 bg-white/10 rounded-full text-xs text-gray-300">Agents of Tech</span>
-                            <span className="px-2 py-1 bg-white/10 rounded-full text-xs text-gray-300">Active Member</span>
+                            <span className="px-2 py-1 bg-white/10 rounded-full text-sm text-gray-300">Agents of Tech</span>
+                            <span className="px-2 py-1 bg-white/10 rounded-full text-sm text-gray-300">Active Member</span>
                         </div>
                     </div>
                 </div>
@@ -96,35 +105,35 @@ export default function Profile({ mode, onLogout, displayName = 'Student', userK
             {/* Stats Grid */}
             <div className="grid grid-cols-3 gap-4 mb-6">
                 <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-                    <p className="text-xs text-gray-400 mb-1">Events Attended</p>
-                    <p className="text-2xl font-bold text-white">{stats.eventsAttended}</p>
+                    <p className="text-base text-gray-400 mb-1">Events Attended</p>
+                    <p className="text-xl font-bold text-white">{stats.eventsAttended}</p>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-                    <p className="text-xs text-gray-400 mb-1">Focus Hours</p>
-                    <p className="text-2xl font-bold text-white">{stats.focusHours}h</p>
+                    <p className="text-base text-gray-400 mb-1">Focus Hours</p>
+                    <p className="text-xl font-bold text-white">{stats.focusHours}h</p>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-                    <p className="text-xs text-gray-400 mb-1">Clubs</p>
-                    <p className="text-2xl font-bold text-taylor-red-light">{stats.clubsJoined}</p>
+                    <p className="text-base text-gray-400 mb-1">Clubs</p>
+                    <p className="text-xl font-bold text-taylor-red-light">{stats.clubsJoined}</p>
                 </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6">
                 <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-sm font-semibold text-white">Recent Changes</h3>
-                    <span className="text-[10px] text-gray-500">Last 5 actions</span>
+                    <h3 className="text-xl font-semibold text-white">Recent Changes</h3>
+                    <span className="text-sm text-gray-500">Last 5 actions</span>
                 </div>
                 {activity.length > 0 ? (
                     <div className="space-y-2">
                         {activity.map((entry) => (
                             <div key={entry.id} className="rounded-lg bg-white/5 border border-white/5 px-3 py-2">
-                                <p className="text-xs text-white font-medium">{entry.title}</p>
-                                <p className="text-[10px] text-gray-400">{entry.detail}</p>
+                                <p className="text-base text-white font-medium">{entry.title}</p>
+                                <p className="text-base text-gray-400">{entry.detail}</p>
                             </div>
                         ))}
                     </div>
                 ) : (
-                    <p className="text-xs text-gray-500">No activity yet. Try checking in to an event.</p>
+                    <p className="text-base text-gray-500">No activity yet. Try checking in to an event.</p>
                 )}
             </div>
 

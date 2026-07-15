@@ -74,7 +74,7 @@ export default function EventDetailModal({ event, isOpen, onClose, onCheckIn, on
                                                 </span>
                                             )}
                                         </div>
-                                        <h2 className="text-xl font-outfit font-bold text-white leading-tight">
+                                        <h2 className="text-base font-outfit font-bold text-white leading-tight">
                                             {event.title}
                                         </h2>
                                         <p className="text-sm font-inter text-gray-400 mt-1">

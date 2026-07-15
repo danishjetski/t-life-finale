@@ -109,9 +109,9 @@ const LoginPage = ({ onLogin }) => {
     };
 
     return (
-        <div className="min-h-screen bg-[#050508] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans pb-24">
+        <div className="min-h-screen bg-[#050508] text-white flex flex-col items-center py-12 px-6 relative overflow-y-scroll font-sans pb-24" style={{ WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }}>
             {/* Background Gradients */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div className="fixed top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
                 <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-taylor-red/20 rounded-full blur-[100px]" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-600/10 rounded-full blur-[100px]" />
             </div>
@@ -125,7 +125,7 @@ const LoginPage = ({ onLogin }) => {
                     transition={{ duration: 0.5 }}
                     className="w-20 h-20 mb-6 bg-gradient-to-br from-taylor-red to-[#8a1525] rounded-3xl flex items-center justify-center shadow-glow-red"
                 >
-                    <span className="text-4xl font-serif font-bold text-white">T</span>
+                    <span className="text-2xl font-serif font-bold text-white">T</span>
                 </motion.div>
 
                 {/* Tabs */}
@@ -137,13 +137,13 @@ const LoginPage = ({ onLogin }) => {
                     >
                         <button 
                             onClick={() => { setAuthView('signin'); setError(''); setSuccessMsg(''); }}
-                            className={`flex-1 py-1.5 text-xs font-inter font-bold rounded-lg transition-colors ${authView === 'signin' ? 'bg-taylor-red text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
+                            className={`flex-1 py-1.5 text-[10px] font-inter font-bold rounded-lg transition-colors ${authView === 'signin' ? 'bg-taylor-red text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
                         >
                             Sign In
                         </button>
                         <button 
                             onClick={() => { setAuthView('signup'); setError(''); setSuccessMsg(''); }}
-                            className={`flex-1 py-1.5 text-xs font-inter font-bold rounded-lg transition-colors ${authView === 'signup' ? 'bg-taylor-red text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
+                            className={`flex-1 py-1.5 text-[10px] font-inter font-bold rounded-lg transition-colors ${authView === 'signup' ? 'bg-taylor-red text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
                         >
                             Sign Up
                         </button>
@@ -182,7 +182,7 @@ const LoginPage = ({ onLogin }) => {
                                     <input 
                                         type="email" 
                                         placeholder="name@sd.taylors.edu.my" 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-taylor-red/50 text-white transition-colors"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-xs focus:outline-none focus:border-taylor-red/50 text-white transition-colors"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         required
@@ -190,13 +190,13 @@ const LoginPage = ({ onLogin }) => {
                                 </div>
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-inter text-gray-400 ml-1">Password</label>
+                                <label className="text-[10px] font-inter text-gray-400 ml-1">Password</label>
                                 <div className="relative">
                                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                                     <input 
                                         type={showPassword ? 'text' : 'password'} 
                                         placeholder="••••••••" 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-10 pr-12 text-sm focus:outline-none focus:border-taylor-red/50 text-white transition-colors"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-12 text-xs focus:outline-none focus:border-taylor-red/50 text-white transition-colors"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
@@ -211,7 +211,7 @@ const LoginPage = ({ onLogin }) => {
                                 </div>
                             </div>
 
-                            <div className="flex justify-between items-center text-xs text-gray-400">
+                            <div className="flex justify-between items-center text-[10px] text-gray-400">
                                 <button
                                     type="button"
                                     onClick={() => { setAuthView('forgot'); setError(''); setSuccessMsg(''); }}
@@ -223,14 +223,14 @@ const LoginPage = ({ onLogin }) => {
                             
                                 <button 
                                     type="submit"
-                                    className="w-full py-3 mt-4 bg-taylor-red hover:bg-taylor-red-light text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-glow-red"
+                                    className="w-full py-2.5 mt-4 bg-taylor-red hover:bg-taylor-red-light text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-glow-red"
                                 >
                                     Sign In <ArrowRight size={16} />
                                 </button>
                                 
                                 <div className="my-4 flex items-center gap-2">
                                     <div className="flex-1 h-px bg-white/10"></div>
-                                    <span className="text-xs text-gray-500 font-inter">OR</span>
+                                    <span className="text-[10px] text-gray-500 font-inter">OR</span>
                                     <div className="flex-1 h-px bg-white/10"></div>
                                 </div>
 
@@ -253,7 +253,7 @@ const LoginPage = ({ onLogin }) => {
                                     <input 
                                         type="text" 
                                         placeholder="e.g. John Doe" 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:border-taylor-red/50 text-white"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-xs focus:outline-none focus:border-taylor-red/50 text-white"
                                         value={regName}
                                         onChange={(e) => setRegName(e.target.value)}
                                         required
@@ -267,7 +267,7 @@ const LoginPage = ({ onLogin }) => {
                                     <input 
                                         type="email" 
                                         placeholder="john@sd.taylors.edu.my" 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:border-taylor-red/50 text-white"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-xs focus:outline-none focus:border-taylor-red/50 text-white"
                                         value={regEmail}
                                         onChange={(e) => setRegEmail(e.target.value)}
                                         required
@@ -279,7 +279,7 @@ const LoginPage = ({ onLogin }) => {
                                 <div className="relative">
                                     <BookOpen className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
                                     <select
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:border-taylor-red/50 text-white appearance-none"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-4 text-xs focus:outline-none focus:border-taylor-red/50 text-white appearance-none"
                                         style={{ color: '#ffffff', backgroundColor: 'rgba(255,255,255,0.06)' }}
                                         value={regProgramme}
                                         onChange={(e) => setRegProgramme(e.target.value)}
@@ -299,7 +299,7 @@ const LoginPage = ({ onLogin }) => {
                                     <input 
                                         type={showRegPassword ? 'text' : 'password'} 
                                         placeholder="••••••••" 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-10 pr-12 text-sm focus:outline-none focus:border-taylor-red/50 text-white"
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-12 text-xs focus:outline-none focus:border-taylor-red/50 text-white"
                                         value={regPassword}
                                         onChange={(e) => setRegPassword(e.target.value)}
                                         required minLength={6}
@@ -331,7 +331,7 @@ const LoginPage = ({ onLogin }) => {
                             className="w-full space-y-4 mb-8"
                             onSubmit={handleForgotPassword}
                         >
-                            <div className="space-y-1 text-sm text-gray-300">
+                            <div className="space-y-1 text-xs text-gray-300">
                                 <p className="text-white font-semibold">Forgot Password</p>
                                 <p className="text-gray-400">Enter your campus email and we’ll send reset instructions.</p>
                             </div>
@@ -351,14 +351,14 @@ const LoginPage = ({ onLogin }) => {
                             </div>
                             <button
                                 type="submit"
-                                className="w-full py-3 mt-2 bg-taylor-red hover:bg-taylor-red-light text-white rounded-xl font-bold text-sm transition-colors shadow-glow-red"
+                                    className="w-full py-2.5 mt-4 bg-taylor-red hover:bg-taylor-red-light text-white rounded-xl font-bold text-xs transition-colors shadow-glow-red"
                             >
                                 Send Reset Link
                             </button>
                             <button
                                 type="button"
                                 onClick={() => { setAuthView('signin'); setError(''); setSuccessMsg(''); }}
-                                className="w-full py-3 bg-white/5 hover:bg-white/10 text-gray-200 rounded-xl font-bold text-sm transition-colors"
+                                    className="w-full py-2.5 bg-white/5 hover:bg-white/10 text-gray-200 rounded-xl font-bold text-xs transition-colors"
                             >
                                 Back to Sign In
                             </button>
@@ -394,7 +394,7 @@ const LoginPage = ({ onLogin }) => {
                                     <Shield size={16} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-outfit font-bold text-white">Event Manager</p>
+                                    <p className="text-xs font-outfit font-bold text-white">Event Manager</p>
                                     <p className="text-[10px] font-inter text-gray-400 font-mono mt-0.5">faisal.admin@taylors.edu.my</p>
                                     <p className="text-[10px] font-inter text-taylor-red font-mono mt-0.5">Pass: admin123</p>
                                 </div>
@@ -415,7 +415,7 @@ const LoginPage = ({ onLogin }) => {
                                     <Shield size={16} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-outfit font-bold text-white">Super Admin</p>
+                                    <p className="text-xs font-outfit font-bold text-white">Super Admin</p>
                                     <p className="text-[10px] font-inter text-gray-400 font-mono mt-0.5">danish.admin@taylors.edu.my</p>
                                     <p className="text-[10px] font-inter text-taylor-red font-mono mt-0.5">Pass: danish123</p>
                                 </div>

@@ -46,7 +46,7 @@ export default function PrivacyDashboard({ displayName = 'Student', userKey = 'g
                     <Shield size={22} className="text-purple-400" />
                 </div>
                 <div>
-                    <h1 className="text-2xl font-outfit font-bold text-white">My Data</h1>
+                    <h1 className="text-lg font-outfit font-bold text-white">My Data</h1>
                     <p className="text-sm font-inter text-gray-500">Control your privacy & data</p>
                 </div>
             </div>
